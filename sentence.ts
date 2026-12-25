@@ -1,2 +1,2 @@
 export const sentence =
-  "we stopped talking in march, but a pigeon just walked into the pharmacy like it had a prescription, and you're still the only person i want to tell.";
+  "i typed out happy birthday to you four times today and deleted it every time, even added an emoji once, so let's call this number five: i miss you.";
