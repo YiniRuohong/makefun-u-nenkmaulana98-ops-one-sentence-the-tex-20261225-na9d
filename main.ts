@@ -1,28 +1,38 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
+import { sentence } from "./sentence.ts";
 
 const MIN_LENGTH = 1;
 const MAX_LENGTH = 199;
 
+assert.ok(
+  [...sentence].length >= MIN_LENGTH &&
+    [...sentence].length <= MAX_LENGTH &&
+    sentence === sentence.trimEnd(),
+  "sentence must be 1-199 characters and end without whitespace",
+);
+
 export function validateEntry(text: string): string {
-  if (text.length < MIN_LENGTH || text.length > MAX_LENGTH) {
+  const length = [...text].length;
+  if (length < MIN_LENGTH || length > MAX_LENGTH) {
     throw new Error(
-      `entry must be ${MIN_LENGTH}-${MAX_LENGTH} characters, got ${text.length}`,
+      `entry must be ${MIN_LENGTH}-${MAX_LENGTH} characters, got ${length}`,
     );
+  }
+  if (text !== text.trimEnd()) {
+    throw new Error("entry must not end with whitespace");
   }
   return text;
 }
 
-const entry =
-  "i know we haven't talked in two years, but a guy just got on the bus with a full-size office chair and i thought of you.";
-
 async function main(): Promise<void> {
-  const text = validateEntry(entry);
+  const text = validateEntry(sentence);
   const outputPath = process.env.MAKEFUN_OUTPUT || "/output/entry.txt";
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, `${text}\n`, "utf8");
-  console.log(text.length);
+  console.log(`wrote ${text.length} characters`);
 }
 
 const isMain =
